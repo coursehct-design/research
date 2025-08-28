@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>質性研究喜劇院 🎭</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3em;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #ffd700;
+            font-size: 1.2em;
+            animation: pulse 2s infinite;
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .research-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .research-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .research-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .research-card:hover::before {
+            left: 100%;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin-right: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .persona {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .joke-section {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .joke-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .real-example {
+            background: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15ปan>;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .example-title {
+            font-weight: bold;
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .method-details {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .interactive-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 40px;
+        }
+
+        .quiz-title {
+            font-size: 2em;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .scenario {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            display: none;
+        }
+
+        .correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .next-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background: #218838;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .fun-fact {
+            background: #ffe0b2;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 質性研究喜劇院 🎭</h1>
+            <p class="subtitle">當研究方法遇上幽默感 - 讓學習變得有趣！</p>
+        </header>
+
+        <div class="research-grid">
+            <!-- 現象學 -->
+            <div class="research-card" onclick="expandCard(this)">
+                <div class="card-header">
+                    <span class="emoji">🤔</span>
+                    <h2 class="card-title">現象學研究</h2>
+                </div>
+                <div class="persona">
+                    「我是哲學系畢業的偵探，專門研究『事情的本質』。我不相信表面，我要挖掘最深層的意義！」
+                </div>
+                <div class="joke-section">
+                    <div class="joke-title">😄 趣味比喻：</div>
+                    <p>現象學研究就像是剝洋蔥，一層一層剝下去，最後哭得稀里嘩啦...但終於找到了洋蔥的本質（然後發現本質就是會讓人哭）</p>
+                </div>
+                <div class="real-example">
+                    <div class="example-title">📚 真實案例：</div>
+                    <p>「急重症護理師的疫起挑戰」- 研究護理師在COVID-19期間的工作意義，就像在問：「當你穿著防護衣像太空人，還要照顧病人時，你的內心OS是什麼？」</p>
+                </div>
+                <div class="method-details">
+                    <strong>研究秘訣：</strong>
+                    <ul>
+                        <li>「存而不論」- 先別急著下結論</li>
+                        <li>「放入括號」- 把偏見收起來</li>
+                        <li>深度訪談 - 聊到對方想哭為止（開玩笑的）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 詮釋學 -->
+            <div class="research-card" onclick="expandCard(this)">
+                <div class="card-header">
+                    <span class="emoji">📖</span>
+                    <h2 class="card-title">詮釋學研究</h2>
+                </div>
+                <div class="persona">
+                    「我是文學系的解碼專家，專門解讀故事背後的故事。每個人說的話都有三層含義，我要全部找出來！」
+                </div>
+                <div class="joke-section">
+                    <div class="joke-title">😄 趣味比喻：</div>
+                    <p>詮釋學就像看韓劇，表面上是愛情故事，深層是社會批判，再深一層是人性探索...最後發現導演只是想賺錢（但我們不這麼說）</p>
+                </div>
+                <div class="real-example">
+                    <div class="example-title">📚 真實案例：</div>
+                    <p>「末期病人的靈性本質」- 研究病人說的每句話背後的意義，像是當病人說「我想看看窗外」，可能真正想說的是「我想感受生命」</p>
+                </div>
+                <div class="method-details">
+                    <strong>研究秘訣：</strong>
+                    <ul>
+                        <li>「前了解」- 帶著經驗去理解</li>
+                        <li>「詮釋循環」- 轉圈圈直到頭暈（誤）</li>
+                        <li>分析團隊 - 一起解讀，避免腦補過度</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 紮根理論 -->
+            <div class="research-card" onclick="expandCard(this)">
+                <div class="card-header">
+                    <span class="emoji">🌱</span>
+                    <h2 class="card-title">紮根理論研究</h2>
+                </div>
+                <div class="persona">
+                    「我是社會學系的建築師，從零開始蓋理論大樓。給我足夠的訪談資料，我能建構出整個理論框架！」
+                </div>
+                <div class="joke-section">
+                    <div class="joke-title">😄 趣味比喻：</div>
+                    <p>紮根理論就像玩樂高，一開始只有一堆零件（資料），慢慢拼湊出城堡（理論）。偶爾會踩到散落的零件痛得跳腳，但最後看到成品會很有成就感！</p>
+                </div>
+                <div class="real-example">
+                    <div class="example-title">📚 真實案例：</div>
+                    <p>「首次腦中風病人的調適過程」- 從病人的經驗中建構出「面對中風，懷抱希望」的核心理論，就像拼出了康復之路的地圖</p>
+                </div>
+                <div class="method-details">
+                    <strong>研究秘訣：</strong>
+                    <ul>
+                        <li>持續比較 - 像偵探一樣找線索</li>
+                        <li>理論飽和 - 訪談到沒有新東西為止</li>
+                        <li>開放編碼、主軸編碼、選擇編碼 - 三段式變身！</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 民族誌 -->
+            <div class="research-card" onclick="expandCard(this)">
+                <div class="card-header">
+                    <span class="emoji">🌍</span>
+                    <h2 class="card-title">民族誌研究</h2>
+                </div>
+                <div class="persona">
+                    「我是人類學系的臥底，潛入各種文化群體。我可以在醫院待半年，就為了了解護理師的午餐文化！」
+                </div>
+                <div class="joke-section">
+                    <div class="joke-title">😄 趣味比喻：</div>
+                    <p>民族誌就像當間諜，混入目標群體，學他們說話，吃他們的食物，最後寫出「臥底報告」。唯一的差別是我們不用隱瞞身份（通常啦）</p>
+                </div>
+                <div class="real-example">
+                    <div class="example-title">📚 真實案例：</div>
+                    <p>「糖尿病婦女的生活世界失序」- 深入了解患者如何從「控制食物」變成「被食物控制」，像是記錄了一場飲食文化的革命</p>
+                </div>
+                <div class="method-details">
+                    <strong>研究秘訣：</strong>
+                    <ul>
+                        <li>參與觀察 - 和研究對象一起生活</li>
+                        <li>田野筆記 - 記錄一切，包括廁所塗鴉</li>
+                        <li>文化浸潤 - 泡在裡面直到皮膚發皺</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 歷史性 -->
+            <div class="research-card" onclick="expandCard(this)">
+                <div class="card-header">
+                    <span class="emoji">📜</span>
+                    <h2 class="card-title">歷史性研究</h2>
+                </div>
+                <div class="persona">
+                    「我是歷史系的時光旅行者，雖然沒有時光機，但我有檔案室的鑰匙！翻閱泛黃的文件是我的樂趣。」
+                </div>
+                <div class="joke-section">
+                    <div class="joke-title">😄 趣味比喻：</div>
+                    <p>歷史研究就像當考古學家，但挖的不是恐龍骨頭，是塵封的檔案。偶爾會打噴嚏（灰塵太多），但發現重要文件時會像找到寶藏一樣興奮！</p>
+                </div>
+                <div class="real-example">
+                    <div class="example-title">📚 真實案例：</div>
+                    <p>「1948-1970年台灣軍護發展」- 訪談趙鳳宜女士，像是打開了護理界的時光膠囊，每個故事都是歷史的碎片</p>
+                </div>
+                <div class="method-details">
+                    <strong>研究秘訣：</strong>
+                    <ul>
+                        <li>口述歷史 - 找到活歷史（老前輩）</li>
+                        <li>文獻考證 - 像偵探查案一樣交叉比對</li>
+                        <li>檔案分析 - 和灰塵做朋友</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 批判理論 -->
+            <div class="research-card" onclick="expandCard(this)">
+                <div class="card-header">
+                    <span class="emoji">⚡</span>
+                    <h2 class="card-title">批判理論研究</h2>
+                </div>
+                <div class="persona">
+                    「我是社會學系的革命家，專門挑戰不公平的體制。給我一個壓迫的現象，我給你一個改變的方案！」
+                </div>
+                <div class="joke-section">
+                    <div class="joke-title">😄 趣味比喻：</div>
+                    <p>批判理論就像當正義使者，看到不公平就要出手。但我們用的不是拳頭，是研究報告和行動方案（筆比劍更有力？）</p>
+                </div>
+                <div class="real-example">
+                    <div class="example-title">📚 真實案例：</div>
+                    <p>「高齡教育教師專業反思」- 挑戰傳統教學模式，讓老年學習不再是「填鴨式」，而是互動式的知識交流</p>
+                </div>
+                <div class="method-details">
+                    <strong>研究秘訣：</strong>
+                    <ul>
+                        <li>意識覺醒 - 喚醒沉睡的正義感</li>
+                        <li>行動研究 - 不只研究，還要改變</li>
+                        <li>螺旋循環 - 失敗了再來，直到成功</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 互動測驗區 -->
+        <div class="interactive-section">
+            <h2 class="quiz-title">🎮 研究方法配對遊戲</h2>
+            <div id="quiz-container">
+                <div class="scenario" id="scenario">
+                    護理長想要了解護理師在疫情期間的心理壓力和生命意義，她應該選擇哪種研究方法？
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(0)">現象學研究</button>
+                    <button class="option-btn" onclick="checkAnswer(1)">詮釋學研究</button>
+                    <button class="option-btn" onclick="checkAnswer(2)">紮根理論研究</button>
+                    <button class="option-btn" onclick="checkAnswer(3)">民族誌研究</button>
+                    <button class="option-btn" onclick="checkAnswer(4)">歷史性研究</button>
+                    <button class="option-btn" onclick="checkAnswer(5)">批判理論研究</button>
+                </div>
+                <div id="result" class="result"></div>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一題</button>
+            </div>
+        </div>
+
+        <!-- 比較表格 -->
+        <div class="comparison-table">
+            <h2 style="text-align: center; margin-bottom: 20px;">🎯 六種研究方法速查表</h2>
+            <div class="fun-fact">
+                💡 小提示：選擇研究方法就像選擇交通工具 - 要看你想去哪裡、有多少時間、以及你會不會暈車！
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>研究方法</th>
+                        <th>適合情境</th>
+                        <th>關鍵特色</th>
+                        <th>記憶口訣</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>現象學</strong></td>
+                        <td>想了解經驗的本質</td>
+                        <td>深挖內心世界</td>
+                        <td>「現」在就要知道本質</td>
+                    </tr>
+                    <tr>
+                        <td><strong>詮釋學</strong></td>
+                        <td>想解讀故事的深意</td>
+                        <td>循環理解</td>
+                        <td>「詮」心詮意解讀你</td>
+                    </tr>
+                    <tr>
+                        <td><strong>紮根理論</strong></td>
+                        <td>想建構新理論</td>
+                        <td>從資料長出理論</td>
+                        <td>「紮」實「根」據建理論</td>
+                    </tr>
+                    <tr>
+                        <td><strong>民族誌</strong></td>
+                        <td>想了解文化群體</td>
+                        <td>長期浸潤觀察</td>
+                        <td>「民」情「誌」在必得</td>
+                    </tr>
+                    <tr>
+                        <td><strong>歷史性</strong></td>
+                        <td>想了解過去事件</td>
+                        <td>文獻考證</td>
+                        <td>「歷」歷在目查「史」料</td>
+                    </tr>
+                    <tr>
+                        <td><strong>批判理論</strong></td>
+                        <td>想改變不公現象</td>
+                        <td>行動導向</td>
+                        <td>「批」評「判」斷求改變</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                scenario: "護理長想要了解護理師在疫情期間的心理壓力和生命意義，她應該選擇哪種研究方法？",
+                correct: 0,
+                explanation: "現象學研究最適合！因為要探討護理師內心深處的經驗本質和生命意義。"
+            },
+            {
+                scenario: "研究生想要了解糖尿病患者說『我沒事』背後的真正含義，應該用什麼方法？",
+                correct: 1,
+                explanation: "詮釋學研究！專門解讀話語背後的深層意涵，『我沒事』可能其實是『我很擔心』。"
+            },
+            {
+                scenario: "想要從癌症病人的復原經驗中建立一套新的照護理論模式，該選什麼方法？",
+                correct: 2,
+                explanation: "紮根理論研究！從病人的實際經驗中『長出』新理論，不是套用現有理論。"
+            },
+            {
+                scenario: "想深入了解急診室護理師的『值班文化』，包括他們的習俗、價值觀和潛規則，用什麼方法？",
+                correct: 3,
+                explanation: "民族誌研究！把急診室當作一個『部落』來研究，深入了解他們的文化。"
+            },
+            {
+                scenario: "想要研究1950年代台灣護理教育的發展歷程，該用什麼方法？",
+                correct: 4,
+                explanation: "歷史性研究！翻閱檔案、訪談老前輩，重建那個年代的護理教育故事。"
+            },
+            {
+                scenario: "發現醫院中對外籍看護有不公平待遇，想要研究並提出改善方案，該用什麼方法？",
+                correct: 5,
+                explanation: "批判理論研究！不只要研究問題，還要採取行動改變不公平的現況。"
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function checkAnswer(selected) {
+            const resultDiv = document.getElementById('result');
+            const nextBtn = document.getElementById('nextBtn');
+            const correct = questions[currentQuestion].correct;
+            
+            if (selected === correct) {
+                resultDiv.className = 'result correct';
+                resultDiv.innerHTML = `✅ 答對了！${questions[currentQuestion].explanation}`;
+            } else {
+                resultDiv.className = 'result incorrect';
+                const methods = ['現象學', '詮釋學', '紮根理論', '民族誌', '歷史性', '批判理論'];
+                resultDiv.innerHTML = `❌ 不太對喔！${questions[currentQuestion].explanation}`;
+            }
+            
+            resultDiv.style.display = 'block';
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion = (currentQuestion + 1) % questions.length;
+            document.getElementById('scenario').textContent = questions[currentQuestion].scenario;
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function expandCard(card) {
+            // 可以加入展開詳細資訊的功能
+            card.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 200);
+        }
+    </script>
+</body>
+</html>
